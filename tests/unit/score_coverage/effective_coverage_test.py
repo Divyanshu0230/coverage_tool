@@ -71,12 +71,21 @@ def _index_page(files, totals) -> str:
 
 
 @verifies("tool_req__coverage_eff_metric", derivation="boundary-values")
-class FloorTwoDecimalsTest(unittest.TestCase):
+class FloorCoveragePercentageTest(unittest.TestCase):
     def test_never_rounds_up(self):
-        self.assertEqual(ec.floor_two_decimals(61.7647), 61.76)
-        self.assertEqual(ec.floor_two_decimals(99.999), 99.99)
-        self.assertEqual(ec.floor_two_decimals(100.0), 100.0)
-        self.assertEqual(ec.floor_two_decimals(0.0), 0.0)
+        self.assertEqual(ec.floor_coverage_percentage(617647, 1000000), 61.76)
+        self.assertEqual(ec.floor_coverage_percentage(99999, 100000), 99.99)
+        self.assertEqual(ec.floor_coverage_percentage(2, 3), 66.66)
+
+    def test_exact_percentages(self):
+        self.assertEqual(ec.floor_coverage_percentage(29, 10000), 0.29)
+        self.assertEqual(ec.floor_coverage_percentage(58, 10000), 0.58)
+        self.assertEqual(ec.floor_coverage_percentage(57, 100), 57.0)
+
+    def test_boundary_values(self):
+        self.assertEqual(ec.floor_coverage_percentage(100, 100), 100.0)
+        self.assertEqual(ec.floor_coverage_percentage(0, 100), 0.0)
+        self.assertEqual(ec.floor_coverage_percentage(0, 0), 0.0)
 
 
 @verifies("tool_req__coverage_eff_metric")
